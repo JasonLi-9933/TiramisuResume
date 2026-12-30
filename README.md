@@ -1,104 +1,166 @@
-# TiramisuResume
+<div align="center">
+  <img src="./assets/tira.png" alt="Tira, the TiramisuResume mascot, holding a resume" width="180">
 
-Open-source [Agent Skills](https://agentskills.io) for building tailored,
-ATS-friendly resumes with any AI coding agent that supports the SKILL.md
-standard (Claude Code, Codex CLI, Gemini CLI, Cursor, and others).
+  <h1>TiramisuResume</h1>
 
-## The Tiramisu Method
+  <p><strong>One experience bank. A tailored resume for every role.</strong></p>
 
-Like a tiramisu, each work experience on the resume is built in layers:
+  <p>Open-source Agent Skills for turning your real career experience into targeted, ATS-friendly resumes.</p>
 
-```
-Layer 1  Role header          Job Title — Company | Location | Dates
-Layer 2  Duty line            what the job is (scope, ownership, scale)
-Layer 3  Category subtitles   2–3 skill categories, in the JD's exact wording
-Layer 4  Mini-titled bullets  2–3 per subtitle: verb + who/what + quantified result
-```
+  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Agent_Skills-SKILL.md-795548?style=flat-square" alt="Agent Skills standard"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/JasonLi-9933/TiramisuResume?style=flat-square&color=8B5E3C" alt="MIT license"></a>
+  <a href="https://github.com/JasonLi-9933/TiramisuResume/stargazers"><img src="https://img.shields.io/github/stars/JasonLi-9933/TiramisuResume?style=flat-square&color=8B5E3C" alt="GitHub stars"></a>
 
-The skill reads a job description, extracts the 3–5 skills the role really
-wants, distills them into **3 core categories**, and rebuilds your selected
-experiences around those categories — using the JD's own phrasing so the
-resume passes ATS keyword screens while staying easy for humans to scan.
+  <p>
+    <a href="#quick-start">Quick start</a> ·
+    <a href="#the-tiramisu-method">The method</a> ·
+    <a href="#the-skills">Skills</a> ·
+    <a href="examples/">Examples</a>
+  </p>
+</div>
 
-Example of one layered experience:
+---
 
-```markdown
-## Senior Software Engineer — NorthPay | Toronto, ON | Mar 2021 – Present
-Own the merchant settlement platform processing payment batches for 12,000
-merchants; responsible for service design, delivery, and production operations.
+## Why TiramisuResume?
 
-### Distributed Systems
-- **Designing:** Led design reviews with 2 staff engineers to re-architect the
-  settlement pipeline into 6 Kafka-driven services, cutting settlement time
-  from 4 hours to 25 minutes.
-- **Implementing:** Built idempotent batch processing in Go with exactly-once
-  semantics, eliminating ~30 duplicate-payout incidents per year.
-- **Maintaining:** Run on-call at a 99.95% SLA; authored runbooks that cut
-  mean time to recovery from 45 to 12 minutes.
-```
+TiramisuResume separates **career evidence** from application-specific resume writing.
 
-See [examples/](examples/) for a full sample: JD → experience bank → resume.
+Build a private, reusable bank of accomplishments, then turn it into a resume targeted to each job description. Instead of rewriting your career history from scratch, the agent selects relevant evidence and organizes it around the skills the employer is looking for.
 
-## The skills
+- **Tailored to the role** — identifies the job's core requirements and uses its terminology where it accurately describes your experience.
+- **Layered by design** — groups related accomplishments under scannable skill categories.
+- **Evidence-first** — uses only the experience and achievements you supply, without inventing skills or metrics.
+- **Portable** — works with AI coding agents that support the [Agent Skills](https://agentskills.io) standard, including Claude Code, Codex CLI, Gemini CLI, and Cursor.
 
-| Skill | What it does |
-|---|---|
-| [tiramisu-resume](skills/tiramisu-resume/SKILL.md) | JD analysis → 3 core categories → layered resume, built only from real material |
-| [experience-bank](skills/experience-bank/SKILL.md) | Builds the raw material: a brag-document-style bank of accomplishments via guided interview, or imported from an existing resume |
+## Quick start
 
-The resume skill **never fabricates**: bullets come only from your experience
-bank or what you tell it. The sample resume even demonstrates this — the JD
-asks for AWS, the bank has no AWS, so the resume doesn't claim it.
+### 1. Install
 
-## Install
-
-With the cross-agent [skills CLI](https://github.com/vercel-labs/skills):
+Install both skills with the cross-agent [skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
 npx skills add JasonLi-9933/TiramisuResume
 ```
 
-Or copy manually into your agent's skills directory:
+<details>
+<summary>Manual installation</summary>
 
-| Agent | Global path |
-|---|---|
-| Claude Code | `~/.claude/skills/` |
-| Codex CLI | `~/.codex/skills/` |
-| Gemini CLI | `~/.gemini/skills/` |
-| Generic / project-local | `.agents/skills/` |
+Clone the repository and copy the skills into your agent's skills directory:
 
 ```bash
 git clone https://github.com/JasonLi-9933/TiramisuResume.git
 cp -r TiramisuResume/skills/* ~/.claude/skills/
 ```
 
-## Usage
+| Agent | Skills directory |
+| --- | --- |
+| Claude Code | `~/.claude/skills/` |
+| Codex CLI | `~/.codex/skills/` |
+| Gemini CLI | `~/.gemini/skills/` |
+| Generic / project-local | `.agents/skills/` |
 
-1. **Build your bank** (once, then keep it fed): ask your agent to
-   *"start my experience bank"* — it interviews you role by role, or imports
-   your existing resume. Keep the bank **outside any shared repo** (e.g.,
-   `~/Documents/experience-bank/`); it's your private career data.
-2. **Tailor a resume per application**: paste a JD and ask to
-   *"build a tiramisu resume for this job"*. Confirm the 3 extracted
-   categories, answer any gap-filling questions, get a markdown resume.
-3. Convert the markdown to PDF/DOCX with your favorite template (pandoc,
-   Typst, Word — your call).
+Replace the destination in the command with the appropriate directory for your agent.
 
-## Repo layout
+</details>
 
-```
-skills/
-  tiramisu-resume/    the resume builder (SKILL.md + references + template)
-  experience-bank/    the accomplishment collector (SKILL.md + entry template)
-examples/
-  sample-jd.md        fictional job description
-  sample-bank/        fictional experience bank (2 roles)
-  sample-resume.md    the resume the skill produces from the two above
+### 2. Build your experience bank
+
+Ask your agent:
+
+> Start my experience bank.
+
+The agent interviews you about your roles, responsibilities, projects, and measurable accomplishments, or helps you import information from an existing resume.
+
+Keep this private career data outside shared repositories, for example in `~/Documents/experience-bank/`.
+
+### 3. Tailor a resume
+
+Paste a job description into your agent and ask:
+
+> Build a Tiramisu resume for this job using my experience bank.
+
+Review the suggested skill categories, specify which experiences should use the layered format, and answer any questions about missing evidence or metrics.
+
+The output is a Markdown resume ready to review and convert to PDF or DOCX using your preferred tool, such as Pandoc, Typst, or Word.
+
+## The Tiramisu Method
+
+Named after the layered dessert, the method gives each selected work experience a four-layer structure:
+
+| Layer | Structure | Purpose |
+| --- | --- | --- |
+| 1 | **Role header** | Job title, company, location, and dates |
+| 2 | **Duty line** | Scope, ownership, and scale |
+| 3 | **Skill categories** | 2–3 job-relevant categories using the JD's terminology |
+| 4 | **Mini-titled bullets** | 2–3 action-led accomplishments per category, with supported results |
+
+The agent identifies 3–5 skills emphasized in a job description, distills them into three core categories, and maps the best matching accomplishments from your experience bank to those categories.
+
+Only selected experiences need the layered format. Other roles can remain concise and use conventional bullets.
+
+### A layered experience, in practice
+
+The following is a fictional example of one skill category within a layered experience.
+
+---
+
+**Senior Software Engineer — NorthPay** | Toronto, ON | Mar 2021 – Present
+
+Own the merchant settlement platform processing payment batches for 12,000 merchants; responsible for service design, delivery, and production operations.
+
+**Distributed Systems**
+
+- **Designing:** Led design reviews with two staff engineers to re-architect the settlement pipeline into six Kafka-driven services, reducing settlement time from four hours to 25 minutes.
+- **Implementing:** Built idempotent batch processing in Go, eliminating approximately 30 duplicate-payout incidents per year.
+- **Maintaining:** Operated services at a 99.95% SLA and authored runbooks that reduced mean time to recovery from 45 to 12 minutes.
+
+---
+
+Explore the full workflow: [sample job description](examples/sample-jd.md) → [sample experience bank](examples/sample-bank/) → [sample resume](examples/sample-resume.md).
+
+## The skills
+
+| Skill | Purpose |
+| --- | --- |
+| [`experience-bank`](skills/experience-bank/SKILL.md) | Collect and maintain a private brag-document-style bank of accomplishments through guided interviews or resume imports. |
+| [`tiramisu-resume`](skills/tiramisu-resume/SKILL.md) | Analyze a job description, identify core categories, and build a targeted, layered resume from your documented experience. |
+
+Use the experience bank once and update it as your career grows. Run the resume skill for each new application.
+
+## No fabricated experience
+
+A resume should reflect what you can actually support in an interview.
+
+TiramisuResume is designed to use your experience bank and the additional information you provide as its source of truth. If a job description asks for a skill your bank does not contain, the agent should ask for clarification or leave it out rather than claim you have it.
+
+The [sample resume](examples/sample-resume.md) demonstrates this: the sample job description asks for AWS, but the experience bank does not contain AWS experience, so the generated resume does not claim it.
+
+JD-aligned wording can improve keyword relevance, but no resume format guarantees ATS screening success. Review every generated resume before submitting it.
+
+## Repository structure
+
+```text
+TiramisuResume/
+├── skills/
+│   ├── experience-bank/     # Accomplishment collector
+│   └── tiramisu-resume/     # Layered resume builder
+├── examples/
+│   ├── sample-jd.md
+│   ├── sample-bank/
+│   └── sample-resume.md
+└── assets/
+    └── tira.png
 ```
 
 ## Roadmap
 
-- Cover-letter skill built on the same experience bank
+- [ ] Cover-letter skill powered by the same experience bank
+
+## Contributing
+
+Ideas, bug reports, and improvements are welcome. Open an [issue](https://github.com/JasonLi-9933/TiramisuResume/issues) or submit a pull request.
+
+When sharing examples, use fictional or anonymized career information.
 
 ## License
 
