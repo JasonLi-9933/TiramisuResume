@@ -1,0 +1,10 @@
+# Personal career data must never be committed to this public repo.
+# Keep your real experience bank OUTSIDE the repo (e.g., ~/Documents/experience-bank/).
+# These patterns are a safety net in case something lands here anyway.
+/my-bank/
+/my-experience-bank/
+*.private.md
+/output/
+
+# OS noise
+.DS_Store
