@@ -18,15 +18,23 @@ ask — don't invent.
 
 ### Step 1 — Intake
 
-Collect three things before writing anything:
+Collect these before writing anything:
 
 1. **The job description (JD)** — pasted text, a file path, or a URL the user provides.
 2. **The experience bank** — ask for the folder path (a set of markdown files,
-   one per role, in the format of the companion `experience-bank` skill).
-   If the user has no bank, offer to run the `experience-bank` skill first, or
-   proceed from an existing resume plus in-session questions.
-3. **Which roles get the layered treatment** — usually the 1–3 most recent or
+   one per role, plus `profile.md`, in the format of the companion
+   `experience-bank` skill). If the user has no bank, offer to run the
+   `experience-bank` skill first, or proceed from an existing resume plus
+   in-session questions.
+3. **The profile** — read `profile.md` in the bank for the name, contact line,
+   education, certifications, standalone skills, and any **Notes for
+   tailoring** (things the user does not have or does not want claimed). If
+   the file is missing or a needed field is blank, ask the user for it and
+   offer to save the answer into `profile.md`. `profile.md` is not a role:
+   never build a work experience from it.
+4. **Which roles get the layered treatment** — usually the 1–3 most recent or
    most relevant roles. Other roles keep a plain header + 2–3 ordinary bullets.
+   Propose this yourself from the bank and confirm it at the Step 2 checkpoint.
 
 ### Step 2 — JD analysis
 
@@ -35,9 +43,21 @@ Follow [references/jd-analysis.md](references/jd-analysis.md):
 1. Extract the 3–5 most important skills the role is asking for.
 2. Distill them into **3 core categories**.
 3. For each category, record the JD's **exact phrasing** — subtitles must reuse
-   the JD's own words so ATS keyword matching succeeds.
-4. Present the extracted skills and the 3 categories to the user and get
-   confirmation before building. The user may adjust categories or wording.
+   the JD's own words so ATS keyword matching succeeds, trimmed to the part
+   the bank can support.
+4. **Checkpoint — stop and wait.** In one message, present the extracted
+   skills, the 3 proposed categories, and which roles you propose to layer.
+   If the bank already shows that a role would get only one bullet per
+   category, say so here, offer plain bullets for that role as an
+   alternative, and say which you'd pick (see the thin-evidence rules in
+   [references/layered-structure.md](references/layered-structure.md)).
+   Then end your turn. Do not write the resume file, and do not continue to
+   Step 3, until the user has replied. The user may adjust categories,
+   wording, or the choice of roles; their call is final.
+
+   The only exception: the user has said up front that they want a draft
+   without questions. Then proceed, and open your final reply with the
+   choices you made on their behalf so they can correct them.
 
 ### Step 3 — Match bank entries to categories
 
@@ -52,6 +72,11 @@ user, naming the project(s) behind each category:
 - A category with thin or no coverage is a **gap**: ask the user 2–3 targeted
   questions to fill it (what did you do, with whom/what tools, what was the
   measurable outcome). Offer to save their answers back into the bank.
+- If a gap stays open after asking, do not stretch the evidence to fill it:
+  follow the thin-evidence rules in
+  [references/layered-structure.md](references/layered-structure.md). If
+  every category for a role ends up with a single bullet, offer the user
+  plain bullets for that role and let them pick before building.
 
 For each project that will anchor a category, collect a **one-line project
 intro** (what the project is, for whom, at what scale) — from the bank's
@@ -87,9 +112,16 @@ projects, order them chronologically.
 ### Step 6 — Assemble and review
 
 1. Assemble the full resume from [templates/resume-template.md](templates/resume-template.md)
-   (header, summary, layered + plain experiences, education, skills).
+   (header, summary, layered + plain experiences, education, skills). The
+   header and Education come from `profile.md`.
 2. Review pass — verify all of the following, fixing anything that fails:
-   - Every subtitle uses the JD's wording.
+   - No template placeholder (`{…}`) is left anywhere. A missing name, contact
+     field, or degree is a question for the user, not a blank to ship.
+   - Every subtitle uses the JD's wording, and every word of it is backed by a
+     bullet beneath it.
+   - No bank entry has been split across two bullets to reach a bullet count.
+   - Every item in the Skills section appears in the bank or the profile, and
+     nothing listed under the profile's Notes for tailoring is claimed.
    - Every bullet follows the verb / with-whom-or-what / outcome formula and has
      a mini-title.
    - Every number appears in the bank or was stated by the user this session.

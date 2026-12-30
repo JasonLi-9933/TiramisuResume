@@ -50,6 +50,11 @@ The 2–3 bullets under one subtitle must tell a connected story:
 ## Quality bar
 
 - One to two lines per bullet rendered (~15–28 words). Cut filler.
-- No duplicated achievements across roles or subtitles.
+- No duplicated achievements across roles or subtitles, and no achievement
+  split into two bullets. Action and result from one bank entry belong in the
+  same bullet.
+- A bullet with no outcome at all (not even a qualitative one) has not earned
+  its own line. Ask the user for the outcome once; if there is none, fold the
+  fact into the duty line or a neighbouring bullet.
 - Each bullet should survive the interview test: the user must be able to
   talk about it for two minutes. When in doubt, ask the user before including.

@@ -1,3 +1,7 @@
+<!-- Header and Education come from the bank's profile.md. If a field is
+     missing there, ask the user; drop a contact item the user doesn't have
+     (e.g., no portfolio URL). Never leave a {placeholder} in the output. -->
+
 # {Full Name}
 
 {City, Province/State} · {email} · {phone} · {LinkedIn URL} · {GitHub/portfolio URL}
