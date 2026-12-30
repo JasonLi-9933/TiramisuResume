@@ -103,7 +103,12 @@ Follow [references/bullet-writing.md](references/bullet-writing.md). Every bulle
 
 1. Starts with a strong past-tense verb (present tense for the current role is fine).
 2. Names who you worked with or what you used (team, stakeholders, tools, tech).
-3. Ends with the achievement — quantified whenever the bank has numbers.
+3. Ends with the achievement — aim for a number in every bullet; when the bank
+   has none, ask the user once for an honest figure or range before settling
+   for a qualitative outcome.
+4. Bolds the 1–2 JD keywords (or headline tech) the bullet genuinely covers,
+   so a skimming reviewer catches them — see the highlighting rules in
+   [references/bullet-writing.md](references/bullet-writing.md).
 
 Bullets under one subtitle must cohere: if they come from one project, order
 them by phase (e.g., Planning → Go-Live → Wrap-up); if they come from different
@@ -124,7 +129,11 @@ projects, order them chronologically.
      nothing listed under the profile's Notes for tailoring is claimed.
    - Every bullet follows the verb / with-whom-or-what / outcome formula and has
      a mini-title.
-   - Every number appears in the bank or was stated by the user this session.
+   - Every number appears in the bank or was stated by the user this session,
+     and most bullets end in one; any bullet without a number was asked about.
+   - Each bullet bolds at most two short keyword phrases (JD wording or
+     headline tech); reading only the bold text of a role sounds like the
+     JD's vocabulary.
    - Bullets within each subtitle cohere (one project by phase, or chronological).
    - Every project intro line is brief, factual, and matches the bank or the
      user's words.

@@ -23,7 +23,7 @@ experience, core domain, one headline achievement with a number.}
 *Project — {name}: {one line: what it is, for whom, at what scale}.*
 <!-- Project intro line is optional: include when the bullets below come from
      one project whose nature isn't obvious from the duty line. -->
-- **{Mini-title}:** {Verb} ... {with whom / with what} ... {quantified achievement}.
+- **{Mini-title}:** {Verb} ... {with whom / with what — bold 1–2 JD keywords} ... {quantified achievement}.
 - **{Mini-title}:** {bullet}
 - **{Mini-title}:** {bullet}
 
