@@ -101,6 +101,12 @@ The agent first shows you the skill categories it found and which experiences it
 
 The output is a Markdown resume. The agent then offers an optional styled PDF, printed with a tool already on your machine (Chrome, WeasyPrint, or Pandoc); if none is available it hands you a print-ready HTML file to save as PDF from your browser.
 
+### 5. Add a cover letter (optional)
+
+> Write a cover letter for this job using my tailored resume.
+
+The agent writes a half-page letter with a fixed, skimmable shape: a one-sentence opening naming your three strongest skills, bolded qualification bullets that connect what you have to what the posting asks for, and a thank-you close with your contact info. The details stay in the resume — the letter just earns it more attention.
+
 ## The Tiramisu Method
 
 Named after the layered dessert, the method gives each selected work experience a four-layer structure:
@@ -146,8 +152,9 @@ Explore the full workflow: [sample job description](examples/sample-jd.md) → [
 | --- | --- |
 | [`experience-bank`](skills/experience-bank/SKILL.md) | Collect and maintain a private brag-document-style bank of accomplishments through guided interviews or resume imports. |
 | [`tiramisu-resume`](skills/tiramisu-resume/SKILL.md) | Analyze a job description, identify core categories, and build a targeted, layered resume from your documented experience. |
+| [`cover-letter`](skills/cover-letter/SKILL.md) | Write a concise half-page cover letter that pairs with the tailored resume: a one-sentence opening, bolded qualification bullets matched to the JD, and a thank-you close. |
 
-Use the experience bank once and update it as your career grows. Run the resume skill for each new application.
+Use the experience bank once and update it as your career grows. Run the resume and cover-letter skills for each new application.
 
 ## No fabricated experience
 
@@ -164,6 +171,7 @@ JD-aligned wording can improve keyword relevance, but no resume format guarantee
 ```text
 TiramisuResume/
 ├── skills/
+│   ├── cover-letter/        # Concise cover-letter writer
 │   ├── experience-bank/     # Accomplishment collector
 │   └── tiramisu-resume/     # Layered resume builder
 ├── examples/
@@ -176,7 +184,7 @@ TiramisuResume/
 
 ## Roadmap
 
-- [ ] Cover-letter skill powered by the same experience bank
+- [x] Cover-letter skill powered by the same experience bank
 
 ## Contributing
 

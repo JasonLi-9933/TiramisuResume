@@ -66,28 +66,28 @@ merchants; responsible for service design, delivery, and production operations.
 
 ### Distributed Systems
 - **Designing:** Led design reviews with 2 staff engineers to re-architect the
-  settlement pipeline from a cron-based monolith into 6 Kafka-driven services,
-  cutting end-to-end settlement time from 4h to 25min.
-- **Implementing:** Built idempotent batch processing in Go with exactly-once
-  semantics using Kafka transactions, eliminating ~30 duplicate-payout
+  settlement pipeline from a cron-based monolith into 6 **Kafka**-driven
+  services, cutting end-to-end settlement time from 4h to 25min.
+- **Implementing:** Built idempotent batch processing in **Go** with
+  **exactly-once semantics**, eliminating ~30 duplicate-payout
   incidents per year.
-- **Maintaining:** Ran on-call for the pipeline (99.95% SLA) and authored
+- **Maintaining:** Ran on-call for the pipeline (**99.95% SLA**) and authored
   runbooks that cut mean time to recovery from 45min to 12min.
 
 ### Cross-Functional Collaboration
 *Project — EU Settlement Rollout: extending the settlement platform to EU
 merchants under PSD2, spanning product, compliance, QA, and SRE.*
-- **Planning:** Partnered with product and compliance to scope a 3-phase EU
-  rollout, translating regulatory requirements into 40+ engineering tickets.
-- **Go-Live:** Coordinated launch with QA and SRE across 3 time zones; shipped
-  on schedule with zero Sev-1 incidents in the first 90 days.
+- **Planning:** Partnered with **product** and compliance to scope a 3-phase
+  EU rollout, translating regulatory requirements into 40+ engineering tickets.
+- **Go-Live:** Coordinated launch with **QA** and SRE across 3 time zones;
+  shipped on schedule with zero Sev-1 incidents in the first 90 days.
 - **Wrap-up:** Ran the retro and handed off ownership docs to the EU team,
   reducing their onboarding time from 6 weeks to 2.
 
 ### Performance and Reliability Improvements
-- **Profiling:** Instrumented hot paths with pprof and Datadog, identifying a
-  serialization bottleneck consuming 60% of CPU.
-- **Optimizing:** Replaced JSON with Protobuf on internal service hops and
+- **Profiling:** Instrumented hot paths with **pprof** and **Datadog**,
+  identifying a serialization bottleneck consuming 60% of CPU.
+- **Optimizing:** Replaced JSON with **Protobuf** on internal service hops and
   added connection pooling, raising throughput 3.5× at 40% lower infra cost.
 ```
 
@@ -101,3 +101,6 @@ What the example demonstrates:
   the reviewer what the EU Settlement Rollout actually is before the bullets
   make claims about it.
 - Every bullet: verb first, names collaborators/tools, ends with a number.
+- One or two keywords per bullet are bolded (Kafka, Go, QA…) so a skim of the
+  bold text alone reads like the JD's vocabulary; the Wrap-up bullet shows the
+  bolding is never forced where no keyword fits.
