@@ -13,10 +13,14 @@ no converter needed):
 
 - Name → `<h1>`, contact line → a `<p class="contact">`.
 - Section headings (Summary, Work Experience, Education, Skills) → `<h2>`.
-- Role headers → `<h3>` with the title/company on the left and
-  location/dates right-aligned (use a flex row).
+- Role headers → `<h3>` with the title/company on the left and the
+  location/dates in a `<span class="meta">` pushed to the right edge (flex row).
+  **Every date range on the resume is right-aligned this way** — education
+  lines too (`<p class="edu">` with the same flex pattern).
 - Duty lines → `<p class="duty">`, project intro lines → `<p class="project">`.
-- Category subtitles → `<h4>`.
+- Each category block — subtitle `<h4>`, optional project line, and its
+  bullets — is wrapped in `<div class="cat">`, which indents the whole block
+  under the role header so the layers read at a glance.
 - Bullets → `<ul><li>`, mini-titles as `<strong>`.
 
 Embed all CSS in a `<style>` block. Starter stylesheet — adjust to the user's
@@ -25,16 +29,22 @@ taste if they state one, otherwise use as-is:
 ```css
 @page { size: Letter; margin: 0.65in 0.7in; }  /* A4 if the user is outside North America */
 * { box-sizing: border-box; }
-body { font: 10.5pt/1.38 "Helvetica Neue", Arial, sans-serif; color: #1a1a1a;
-       max-width: 7.1in; margin: 0 auto; }
-h1 { font-size: 21pt; margin: 0 0 2pt; letter-spacing: .5px; }
+/* Avenir: professional but friendly (geometric-humanist); ships with macOS.
+   The fallbacks keep the same warm character on other systems. */
+body { font: 10.5pt/1.38 "Avenir Next", Avenir, "Nunito Sans", "Segoe UI",
+       Verdana, sans-serif; color: #1a1a1a; max-width: 7.1in; margin: 0 auto; }
+h1 { font-size: 21pt; font-weight: 600; margin: 0 0 2pt; letter-spacing: .5px; }
 .contact { margin: 0 0 10pt; font-size: 9.5pt; color: #444; }
 h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: 1.2px;
      border-bottom: 1px solid #999; padding-bottom: 2pt; margin: 12pt 0 6pt; }
-h3 { font-size: 11pt; margin: 9pt 0 1pt; display: flex;
-     justify-content: space-between; }
-h3 .meta { font-weight: normal; font-size: 9.5pt; color: #444; }
+/* role + education rows: text left, location/dates pushed to the right edge */
+h3, .edu { display: flex; justify-content: space-between; align-items: baseline; }
+h3 { font-size: 11pt; margin: 9pt 0 1pt; }
+.edu { margin: 0 0 3pt; }
+.meta { font-weight: normal; font-size: 9.5pt; color: #444; white-space: nowrap; }
 .duty { margin: 1pt 0 3pt; font-size: 10pt; color: #333; }
+/* each category block sits indented under its role header */
+.cat { margin-left: 14pt; }
 h4 { font-size: 10.5pt; margin: 6pt 0 2pt; color: #1f3a5f; }
 .project { margin: 0 0 2pt; font-size: 9.5pt; font-style: italic; color: #555; }
 ul { margin: 0 0 4pt; padding-left: 16pt; }
