@@ -27,7 +27,10 @@ For each role or project the user wants to record, ask in small batches (2–3
 questions at a time, not a wall of questions):
 
 1. **Frame the role** (once per file): title, company, location, dates, and a
-   one-line answer to "what is this job?" (scope, ownership, scale).
+   one-line answer to "what is this job?" (scope, ownership, scale). As projects
+   come up in the entries, also fill the file's **Projects** section: one line
+   per project saying what it is, for whom, at what scale — resume tailoring
+   reuses these lines as project intros.
 2. **Harvest accomplishments.** For each one, get the three parts:
    - **What** did you do? (the action, the project, the phase)
    - **How** — with whom (team, stakeholders) and with what (tools, tech)?

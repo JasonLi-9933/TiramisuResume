@@ -4,6 +4,14 @@
 - **Dates:** {Start} – {End or Present}
 - **Duty summary:** {One line: what is this job — scope, ownership, scale.}
 
+## Projects
+
+<!-- Optional but recommended: one line per project named in the entries below.
+     Resume tailoring reuses these as project intro lines under subtitles. -->
+
+- **{Project name}:** {One line: what it is, for whom, at what scale.}
+- **{Project name}:** {…}
+
 ---
 
 ### {Entry title — short name of the accomplishment}

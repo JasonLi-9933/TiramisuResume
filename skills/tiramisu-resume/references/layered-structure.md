@@ -6,6 +6,8 @@ Each selected work experience is a stack of layers:
 Layer 1  Role header        Job Title — Company | Location | Dates
 Layer 2  Duty line          1–2 lines: what the job is (scope, ownership, scale)
 Layer 3  Category subtitle  one of the 3 core categories, in the JD's wording
+Layer 3b Project intro      optional 1 italic line: the project behind the
+         bullets — name + what it is, for whom, at what scale
 Layer 4  Mini-titled bullets  2–3 bullets under each subtitle
          (layers 3–4 repeat 2–3 times per role)
 ```
@@ -19,6 +21,15 @@ Layer 4  Mini-titled bullets  2–3 bullets under each subtitle
 - **Subtitle wording = JD wording.** See `jd-analysis.md`.
 - **Duty line is context, not achievement.** It answers "what do you do here?"
   (platform owned, users served, scale). Achievements live in the bullets.
+- **Project intro line (optional, recommended when it fits).** When all bullets
+  under one subtitle come from a single project, open with one italic line:
+  `*Project — <name>: <what it is, for whom, at what scale>.*` It gives the
+  reviewer the project's context before the bullets make claims about it. Keep
+  it to one line, factual, no achievements (those live in the bullets). Skip it
+  when the subtitle's bullets span multiple projects — there, the mini-titles or
+  the bullets themselves can name a project where it helps. Never let project
+  intro lines crowd the resume: one per subtitle at most, and only where the
+  project's nature isn't obvious from the duty line.
 - **Mini-titles name the kind of work**: Designing, Implementing, Maintaining,
   Performance Improvement, Planning, Go-Live, Wrap-up, Mentoring, Migration…
   Keep them to 1–3 words, bolded, ending with a colon. Within one subtitle,
@@ -48,6 +59,8 @@ merchants; responsible for service design, delivery, and production operations.
   runbooks that cut mean time to recovery from 45min to 12min.
 
 ### Cross-Functional Collaboration
+*Project — EU Settlement Rollout: extending the settlement platform to EU
+merchants under PSD2, spanning product, compliance, QA, and SRE.*
 - **Planning:** Partnered with product and compliance to scope a 3-phase EU
   rollout, translating regulatory requirements into 40+ engineering tickets.
 - **Go-Live:** Coordinated launch with QA and SRE across 3 time zones; shipped
@@ -68,5 +81,7 @@ What the example demonstrates:
 - "Distributed Systems" groups bullets by kind of work on one system
   (Designing → Implementing → Maintaining).
 - "Cross-Functional Collaboration" groups one project's bullets by phase
-  (Planning → Go-Live → Wrap-up).
+  (Planning → Go-Live → Wrap-up), opened by a one-line project intro that tells
+  the reviewer what the EU Settlement Rollout actually is before the bullets
+  make claims about it.
 - Every bullet: verb first, names collaborators/tools, ends with a number.

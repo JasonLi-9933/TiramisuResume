@@ -42,12 +42,21 @@ Follow [references/jd-analysis.md](references/jd-analysis.md):
 ### Step 3 — Match bank entries to categories
 
 For each layered role, scan the bank's entries (their skill tags, actions, and
-results) and map entries to (role × category). Report coverage to the user:
+results) and map entries to (role × category). While mapping, also track **which
+project each entry belongs to** (the entry's Project/phase field): when a
+category can be filled from one project, prefer that — a reviewer follows one
+project's story more easily than scattered fragments. Report coverage to the
+user, naming the project(s) behind each category:
 
 - A category with 2–3 strong entries per role is ready.
 - A category with thin or no coverage is a **gap**: ask the user 2–3 targeted
   questions to fill it (what did you do, with whom/what tools, what was the
   measurable outcome). Offer to save their answers back into the bank.
+
+For each project that will anchor a category, collect a **one-line project
+intro** (what the project is, for whom, at what scale) — from the bank's
+Projects section if the role file has one, otherwise ask the user and offer to
+save it back into the bank.
 
 ### Step 4 — Build the layered experiences
 
@@ -57,6 +66,9 @@ each layered role:
 - **Header**: Job Title — Company | Location | Start – End
 - **Duty line**: 1–2 lines describing what the job is (scope, ownership, scale).
 - **2–3 subtitles** chosen from the 3 core categories, worded as in the JD.
+- When a subtitle's bullets come from one project, an italic **project intro
+  line** right under the subtitle: the project's name and a brief sketch of
+  what it is, so the reviewer has context before reading the bullets.
 - Under each subtitle, **2–3 bullets**, each opening with a bolded mini-title
   (e.g., **Designing:**, **Implementing:**, **Go-Live:**).
 
@@ -82,6 +94,15 @@ projects, order them chronologically.
      a mini-title.
    - Every number appears in the bank or was stated by the user this session.
    - Bullets within each subtitle cohere (one project by phase, or chronological).
+   - Every project intro line is brief, factual, and matches the bank or the
+     user's words.
 3. Write the final resume as a markdown file where the user asks (suggest a
-   filename like `resume-<company>-<role>.md`). Remind the user to proofread
-   and to convert to PDF/DOCX with their preferred template.
+   filename like `resume-<company>-<role>.md`). Remind the user to proofread.
+
+### Step 7 — Optional PDF export
+
+Ask the user whether they also want a polished PDF. If yes, follow
+[references/pdf-export.md](references/pdf-export.md): render the markdown
+through a styled HTML page and print it to PDF with whatever tool the machine
+has, falling back to handing the user the HTML to print from their browser.
+If no, stop after the markdown.
