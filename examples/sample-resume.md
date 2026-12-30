@@ -3,10 +3,12 @@
 Toronto, ON · alex.chen@example.com · (555) 010-0100 · linkedin.com/in/alexchen-example
 
 *Fictional resume produced by the tiramisu-resume skill from
-[sample-jd.md](sample-jd.md) and [sample-bank/](sample-bank/). Note that every
-number traces to a bank entry, the subtitles reuse the JD's wording, and the
-Skills section omits AWS — the JD asks for it, but the bank has no evidence,
-so the skill does not claim it.*
+[sample-jd.md](sample-jd.md) and [sample-bank/](sample-bank/). Note that the
+header and Education come from the bank's `profile.md`, every number traces to
+a bank entry, the subtitles reuse the JD's wording, the italic project lines
+come from each role file's Projects section, and the Skills section omits AWS
+— the JD asks for it, but the bank has no evidence, so the skill does not
+claim it.*
 
 ## Summary
 
@@ -23,6 +25,8 @@ Own the merchant settlement platform processing payment batches for 12,000
 merchants; responsible for service design, delivery, and production operations.
 
 ### Distributed Systems
+*Project — Settlement 2.0: re-architecture of the merchant settlement pipeline
+from a cron-based monolith into Kafka-driven services, for 12,000 merchants.*
 - **Designing:** Led design reviews with 2 staff engineers to re-architect the
   settlement pipeline from a cron-based monolith into 6 Kafka-driven services,
   cutting end-to-end settlement time from 4 hours to 25 minutes.
@@ -33,6 +37,8 @@ merchants; responsible for service design, delivery, and production operations.
   runbooks that cut mean time to recovery from 45 to 12 minutes.
 
 ### Cross-Functional Collaboration
+*Project — EU expansion: 3-phase rollout of the settlement platform to EU
+merchants, run with product, compliance, QA, and SRE.*
 - **Planning:** Partnered with product and compliance to scope a 3-phase EU
   rollout, translating regulatory requirements into 40+ engineering tickets.
 - **Go-Live:** Coordinated the launch with QA and SRE across 3 time zones,

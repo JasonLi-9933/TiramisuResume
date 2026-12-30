@@ -18,7 +18,23 @@ Layer 4  Mini-titled bullets  2–3 bullets under each subtitle
   that this role can genuinely support with 2–3 bullets each. Different roles
   may use different subsets; across the whole resume all 3 categories should
   appear at least once.
-- **Subtitle wording = JD wording.** See `jd-analysis.md`.
+- **Subtitle wording = JD wording**, trimmed to what the bullets beneath it
+  support. See `jd-analysis.md`.
+- **Thin evidence: shrink the structure, don't stretch the evidence.** One
+  bank entry is one bullet — never split a single accomplishment into two
+  bullets (e.g., "did the interviews" and "the interviews changed the
+  roadmap") to reach the 2–3 count. When a category has only one supported
+  bullet for a role and the user has nothing to add, pick one, in this order:
+  1. use a different core category for that role;
+  2. keep the subtitle with a single strong bullet;
+  3. drop the layering for that role and use plain bullets.
+  A two-subtitle role with solid bullets beats a three-subtitle role padded
+  with weak ones.
+- **Every category thin: offer plain bullets.** When each category would get
+  only one bullet for a role, subtitles add height without adding structure.
+  Don't decide silently. Show the user both options — layered with one bullet
+  per subtitle, or the same bullets as a plain list (mini-titles optional) —
+  say which you'd pick and why, and let them choose.
 - **Duty line is context, not achievement.** It answers "what do you do here?"
   (platform owned, users served, scale). Achievements live in the bullets.
 - **Project intro line (optional, recommended when it fits).** When all bullets

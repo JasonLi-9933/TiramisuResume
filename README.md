@@ -42,6 +42,13 @@ Install both skills with the cross-agent [skills CLI](https://github.com/vercel-
 npx skills add JasonLi-9933/TiramisuResume
 ```
 
+By default this installs into the current project. Add `-g` to install at user
+level so the skills are available in every folder:
+
+```bash
+npx skills add JasonLi-9933/TiramisuResume -g
+```
+
 <details>
 <summary>Manual installation</summary>
 
@@ -49,6 +56,7 @@ Clone the repository and copy the skills into your agent's skills directory:
 
 ```bash
 git clone https://github.com/JasonLi-9933/TiramisuResume.git
+mkdir -p ~/.claude/skills
 cp -r TiramisuResume/skills/* ~/.claude/skills/
 ```
 
@@ -57,31 +65,41 @@ cp -r TiramisuResume/skills/* ~/.claude/skills/
 | Claude Code | `~/.claude/skills/` |
 | Codex CLI | `~/.codex/skills/` |
 | Gemini CLI | `~/.gemini/skills/` |
+| Cursor | `~/.agents/skills/` |
 | Generic / project-local | `.agents/skills/` |
 
-Replace the destination in the command with the appropriate directory for your agent.
+Replace the destination in both commands with the appropriate directory for your agent.
 
 </details>
 
-### 2. Build your experience bank
+### 2. Try it with the samples (optional)
+
+Want to see the output before writing anything about yourself? Clone this
+repository, open your agent in it, and ask:
+
+> Build a Tiramisu resume for the job in examples/sample-jd.md using the experience bank in examples/sample-bank.
+
+Compare the result with the [sample resume](examples/sample-resume.md).
+
+### 3. Build your experience bank
 
 Ask your agent:
 
 > Start my experience bank.
 
-The agent interviews you about your roles, responsibilities, projects, and measurable accomplishments, or helps you import information from an existing resume.
+The agent interviews you about your roles, responsibilities, projects, and measurable accomplishments, or helps you import information from an existing resume. It also keeps a `profile.md` with your name, contact details, and education, so every tailored resume gets a complete header.
 
 Keep this private career data outside shared repositories, for example in `~/Documents/experience-bank/`.
 
-### 3. Tailor a resume
+### 4. Tailor a resume
 
 Paste a job description into your agent and ask:
 
 > Build a Tiramisu resume for this job using my experience bank.
 
-Review the suggested skill categories, specify which experiences should use the layered format, and answer any questions about missing evidence or metrics.
+The agent first shows you the skill categories it found and which experiences it proposes to layer, then waits for your go-ahead. After that, answer any questions about missing evidence or metrics.
 
-The output is a Markdown resume ready to review and convert to PDF or DOCX using your preferred tool, such as Pandoc, Typst, or Word.
+The output is a Markdown resume. The agent then offers an optional styled PDF, printed with a tool already on your machine (Chrome, WeasyPrint, or Pandoc); if none is available it hands you a print-ready HTML file to save as PDF from your browser.
 
 ## The Tiramisu Method
 
@@ -96,7 +114,9 @@ Named after the layered dessert, the method gives each selected work experience 
 
 The agent identifies 3–5 skills emphasized in a job description, distills them into three core categories, and maps the best matching accomplishments from your experience bank to those categories.
 
-Only selected experiences need the layered format. Other roles can remain concise and use conventional bullets.
+When a category's bullets all come from one project, an optional italic project line under the category says what that project is before the bullets make claims about it.
+
+Only selected experiences need the layered format. Other roles can remain concise and use conventional bullets. When the evidence for a category is thin, the agent uses fewer categories or bullets instead of padding.
 
 ### A layered experience, in practice
 
@@ -109,6 +129,8 @@ The following is a fictional example of one skill category within a layered expe
 Own the merchant settlement platform processing payment batches for 12,000 merchants; responsible for service design, delivery, and production operations.
 
 **Distributed Systems**
+
+*Project — Settlement 2.0: re-architecture of the merchant settlement pipeline into Kafka-driven services, for 12,000 merchants.*
 
 - **Designing:** Led design reviews with two staff engineers to re-architect the settlement pipeline into six Kafka-driven services, reducing settlement time from four hours to 25 minutes.
 - **Implementing:** Built idempotent batch processing in Go, eliminating approximately 30 duplicate-payout incidents per year.
@@ -131,7 +153,7 @@ Use the experience bank once and update it as your career grows. Run the resume 
 
 A resume should reflect what you can actually support in an interview.
 
-TiramisuResume is designed to use your experience bank and the additional information you provide as its source of truth. If a job description asks for a skill your bank does not contain, the agent should ask for clarification or leave it out rather than claim you have it.
+TiramisuResume is designed to use your experience bank and the additional information you provide as its source of truth. If a job description asks for a skill your bank does not contain, the agent should ask for clarification or leave it out rather than claim you have it. Job-description wording is trimmed to what your evidence supports, and you can record things you do not want claimed in your profile's tailoring notes.
 
 The [sample resume](examples/sample-resume.md) demonstrates this: the sample job description asks for AWS, but the experience bank does not contain AWS experience, so the generated resume does not claim it.
 
@@ -146,7 +168,7 @@ TiramisuResume/
 │   └── tiramisu-resume/     # Layered resume builder
 ├── examples/
 │   ├── sample-jd.md
-│   ├── sample-bank/
+│   ├── sample-bank/         # Role files + profile.md
 │   └── sample-resume.md
 └── assets/
     └── tira.png

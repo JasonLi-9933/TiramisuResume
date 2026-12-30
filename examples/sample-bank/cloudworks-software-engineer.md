@@ -7,6 +7,14 @@
 - **Duty summary:** Built backend services for a B2B inventory-management SaaS
   serving 900 warehouse customers.
 
+## Projects
+
+- **Integrations platform:** REST APIs syncing orders between the inventory
+  SaaS and 5 third-party e-commerce platforms.
+- **Data platform:** The product's primary datastore, migrated from MySQL to
+  PostgreSQL.
+- **Developer experience:** CI pipeline and test tooling for a 15-engineer team.
+
 ---
 
 ### Order-sync API

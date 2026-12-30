@@ -8,6 +8,15 @@
   payment batches for 12,000 merchants; responsible for service design,
   delivery, and production operations.
 
+## Projects
+
+- **Settlement 2.0:** Re-architecture of the merchant settlement pipeline from
+  a cron-based monolith into Kafka-driven services, for 12,000 merchants.
+- **EU expansion:** 3-phase rollout of the settlement platform to EU
+  merchants, run with product, compliance, QA, and SRE.
+- **Performance program:** Profiling and optimization work across the
+  settlement services.
+
 ---
 
 ### Settlement pipeline re-architecture

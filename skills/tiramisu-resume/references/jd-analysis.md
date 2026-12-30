@@ -40,6 +40,12 @@ Merge the 3–5 skills into 3 categories:
 - Mirror important acronyms both ways when space allows: "Service Level
   Agreements (SLAs)".
 - Never keyword-stuff: each keyword must sit inside a truthful bullet.
+- **Trim the phrase to what the evidence supports.** A subtitle is a claim.
+  If the JD says "customer and market research" and the bank only holds
+  customer interviews, the subtitle is "Customer Research", not the full
+  phrase. The trimmed phrase still matches the keyword; the unsupported half
+  would be a claim the user cannot back up in an interview. The same goes for
+  the Skills section.
 
 ## 4. Confirm with the user
 
@@ -58,5 +64,8 @@ B. Performance and Reliability Improvements
 C. Cross-Functional Collaboration
 ```
 
-Ask the user to approve, reword, or swap categories. Their call is final —
-they know the company and role context better than the JD text shows.
+Also list which roles you propose to layer and which stay plain.
+
+Ask the user to approve, reword, or swap categories and roles, then stop and
+wait for the reply before building anything. Their call is final — they know
+the company and role context better than the JD text shows.

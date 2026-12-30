@@ -5,8 +5,8 @@ description: Build and maintain a personal experience bank — a brag-document-s
 
 # Experience Bank
 
-Maintain a folder of markdown files — one per role — that records the user's
-accomplishments in a structured, reusable form. This bank is the raw material
+Maintain a folder of markdown files — one per role, plus one `profile.md` —
+that records the user's accomplishments in a structured, reusable form. This bank is the raw material
 the `tiramisu-resume` skill draws on when tailoring a resume to a job
 description. A well-fed bank means better bullets and no fabrication.
 
@@ -19,9 +19,18 @@ shared repository.
 1. Ask where the bank lives (or should live). Create the folder if new.
 2. One file per role, named `{company}-{title}.md` (e.g., `acme-senior-swe.md`),
    following [templates/role-template.md](templates/role-template.md).
-3. If files exist, read them first so you extend rather than duplicate.
+3. One `profile.md` for everything a resume needs that does not belong to a
+   single role — name, contact details, links, education, certifications,
+   standalone skills — following
+   [templates/profile-template.md](templates/profile-template.md). Without it,
+   a tailored resume has no header or Education section, so create it the
+   first time the bank is set up and ask for whatever is missing.
+4. If files exist, read them first so you extend rather than duplicate.
 
 ## Mode 1 — Interview (build or extend the bank)
+
+If `profile.md` does not exist yet, start with it: ask for name, location,
+email, phone, links, and education in one short batch, then write the file.
 
 For each role or project the user wants to record, ask in small batches (2–3
 questions at a time, not a wall of questions):
@@ -51,12 +60,22 @@ still in use?", "What would have gone wrong if you hadn't been there?",
 ## Mode 2 — Import (from an existing resume or LinkedIn)
 
 1. Take the user's existing resume / LinkedIn export (pasted or a file).
-2. Create one role file per position, filling the metadata from the document.
-3. Decompose each existing bullet into an entry: split out action,
+2. Create or update `profile.md` from the document's header, Education,
+   Certifications, and Skills sections. Ask for any contact field the document
+   lacks instead of leaving it out silently.
+3. Create one role file per position, filling the metadata from the document.
+4. Decompose each existing bullet into an entry: split out action,
    collaborators/tools, and result into the template's fields.
-4. Mark every entry missing a quantified outcome or collaborators/tools with
+5. **Copy numbers exactly as the source states them.** Do not add figures you
+   computed yourself (percentage lifts, totals, annualized values) and do not
+   add tags for tools or skills the source gives no evidence of (e.g., `seo`
+   for "managed the blog"). The bank is the source of
+   truth for later resumes, so anything written here will be treated as
+   something the user said. If a derived figure would help, propose it and
+   record it only after the user confirms.
+6. Mark every entry missing a quantified outcome or collaborators/tools with
    `status: needs-enrichment`.
-5. Offer a short interview pass (Mode 1 questions) over the flagged entries to
+7. Offer a short interview pass (Mode 1 questions) over the flagged entries to
    fill the gaps; remove the flag once an entry is complete.
 
 ## Maintenance
@@ -65,3 +84,7 @@ When the user drops by with a fresh win ("just shipped X"), append a dated
 entry to the right role file immediately — capturing accomplishments while the
 numbers are fresh is the whole point of a brag document. Suggest a quick
 enrichment interview whenever `needs-enrichment` entries accumulate.
+
+When the user mentions something they do not have or do not want claimed
+("I've never used Salesforce"), record it under **Notes for tailoring** in
+`profile.md` so later resumes respect it.
